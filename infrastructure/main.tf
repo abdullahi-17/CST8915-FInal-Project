@@ -42,3 +42,16 @@ module "event_hubs" {
 
   tags = local.common_tags
 }
+
+module "analytics" {
+  source = "./modules/analytics"
+
+  job_name            = local.analytics_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+
+  streaming_units      = 1
+  transformation_query = file("${path.module}/../analytics/query.sql")
+
+  tags = local.common_tags
+}
