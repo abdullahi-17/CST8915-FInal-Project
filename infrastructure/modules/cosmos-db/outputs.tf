@@ -22,3 +22,19 @@ output "container_name" {
   description = "Orders container name"
   value       = azurerm_cosmosdb_sql_container.orders.name
 }
+
+output "database_id" {
+  description = "Cosmos DB SQL database ID"
+  value       = azurerm_cosmosdb_sql_database.main.id
+}
+
+output "analytics_container_name" {
+  description = "Container for processed sales data"
+  value       = azurerm_cosmosdb_sql_container.analytics.name
+}
+
+output "primary_key" {
+  description = "Cosmos DB account authentication key"
+  value       = azurerm_cosmosdb_account.main.primary_key
+  sensitive   = true
+}

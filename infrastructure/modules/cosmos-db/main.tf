@@ -48,3 +48,14 @@ resource "azurerm_cosmosdb_sql_container" "orders" {
   partition_key_paths   = [var.partition_key]
   partition_key_version = 2
 }
+
+# Processed sales data for manager reporting
+resource "azurerm_cosmosdb_sql_container" "analytics" {
+  name                = "analytics"
+  resource_group_name = var.resource_group_name
+  account_name        = azurerm_cosmosdb_account.main.name
+  database_name       = azurerm_cosmosdb_sql_database.main.name
+
+  partition_key_paths   = ["/orderId"]
+  partition_key_version = 2
+}

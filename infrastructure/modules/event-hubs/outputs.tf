@@ -17,3 +17,14 @@ output "eventhub_id" {
   description = "Event hub resource ID"
   value       = azurerm_eventhub.orders.id
 }
+
+output "listener_name" {
+  description = "Event Hub listener policy name"
+  value       = azurerm_eventhub_authorization_rule.analytics.name
+}
+
+output "listener_key" {
+  description = "Read-only Event Hub authentication key"
+  value       = azurerm_eventhub_authorization_rule.analytics.primary_key
+  sensitive   = true
+}
