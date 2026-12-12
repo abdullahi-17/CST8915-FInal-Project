@@ -55,3 +55,18 @@ module "analytics" {
 
   tags = local.common_tags
 }
+
+module "aks" {
+  source = "./modules/aks"
+
+  count = var.enable_aks ? 1 : 0
+
+  cluster_name        = local.aks_name
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+
+  node_count = var.node_count
+  vm_size    = var.aks_vm_size
+
+  tags = local.common_tags
+}

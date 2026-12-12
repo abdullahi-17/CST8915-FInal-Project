@@ -32,3 +32,15 @@ variable "node_count" {
   type        = number
   default     = 1
 }
+
+variable "enable_aks" {
+  description = "Enable deployment of the AKS cluster"
+  type        = bool
+  default     = false
+}
+
+variable "aks_vm_size" {
+  description = "VM size for the AKS system node pool"
+  type        = string
+  default     = null
+}
