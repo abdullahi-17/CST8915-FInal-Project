@@ -1,0 +1,34 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+
+# Kubernetes secrets
+secrets.yaml
+secrets.yml
+kubeconfig
+
+# Dependencies
+node_modules/
+venv/
+__pycache__/
+target/
+
+# Operating system
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
