@@ -50,7 +50,7 @@ module "analytics" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
-  streaming_units      = 1
+  streaming_units      = 3
   transformation_query = file("${path.module}/../analytics/query.sql")
 
   tags = local.common_tags

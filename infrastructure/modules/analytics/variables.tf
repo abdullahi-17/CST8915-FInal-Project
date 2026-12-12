@@ -16,7 +16,7 @@ variable "location" {
 variable "streaming_units" {
   description = "Processing capacity for Stream Analytics"
   type        = number
-  default     = 1
+  default     = 3
 }
 
 variable "transformation_query" {
