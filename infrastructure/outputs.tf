@@ -21,3 +21,23 @@ output "servicebus_queue" {
   description = "Service Bus orders queue"
   value       = module.service_bus.queue_name
 }
+
+output "cosmosdb_account_name" {
+  description = "Cosmos DB account name"
+  value       = module.cosmos_db.account_name
+}
+
+output "cosmosdb_endpoint" {
+  description = "Cosmos DB endpoint"
+  value       = module.cosmos_db.endpoint
+}
+
+output "cosmosdb_database" {
+  description = "Orders database"
+  value       = module.cosmos_db.database_name
+}
+
+output "cosmosdb_container" {
+  description = "Orders container"
+  value       = module.cosmos_db.container_name
+}

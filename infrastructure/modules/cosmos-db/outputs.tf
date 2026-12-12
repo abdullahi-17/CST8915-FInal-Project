@@ -1,0 +1,24 @@
+output "account_id" {
+  description = "Cosmos DB account resource ID"
+  value       = azurerm_cosmosdb_account.main.id
+}
+
+output "account_name" {
+  description = "Cosmos DB account name"
+  value       = azurerm_cosmosdb_account.main.name
+}
+
+output "endpoint" {
+  description = "Cosmos DB account endpoint"
+  value       = azurerm_cosmosdb_account.main.endpoint
+}
+
+output "database_name" {
+  description = "Cosmos DB database name"
+  value       = azurerm_cosmosdb_sql_database.main.name
+}
+
+output "container_name" {
+  description = "Orders container name"
+  value       = azurerm_cosmosdb_sql_container.orders.name
+}
