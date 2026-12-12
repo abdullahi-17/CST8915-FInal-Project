@@ -29,3 +29,16 @@ module "cosmos_db" {
 
   tags = local.common_tags
 }
+
+module "event_hubs" {
+  source = "./modules/event-hubs"
+
+  namespace_name      = "${local.eventhub_name}-ao17"
+  resource_group_name = azurerm_resource_group.main.name
+  location            = azurerm_resource_group.main.location
+
+  eventhub_name   = "order-events"
+  partition_count = 2
+
+  tags = local.common_tags
+}

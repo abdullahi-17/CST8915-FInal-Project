@@ -41,3 +41,13 @@ output "cosmosdb_container" {
   description = "Orders container"
   value       = module.cosmos_db.container_name
 }
+
+output "eventhub_namespace" {
+  description = "Event Hubs namespace"
+  value       = module.event_hubs.namespace_name
+}
+
+output "eventhub_name" {
+  description = "Order event stream name"
+  value       = module.event_hubs.eventhub_name
+}
