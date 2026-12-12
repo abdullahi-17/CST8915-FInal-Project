@@ -12,3 +12,12 @@ output "resource_group_id" {
   description = "Azure resource group ID"
   value       = azurerm_resource_group.main.id
 }
+output "servicebus_namespace" {
+  description = "Service Bus namespace name"
+  value       = module.service_bus.namespace_name
+}
+
+output "servicebus_queue" {
+  description = "Service Bus orders queue"
+  value       = module.service_bus.queue_name
+}
