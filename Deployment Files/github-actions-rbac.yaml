@@ -1,0 +1,160 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-product-service
+  namespace: retailops
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deploy-product-service
+  namespace: retailops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["product-service"]
+    verbs: ["get", "patch", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deploy-product-service
+  namespace: retailops
+subjects:
+  - kind: ServiceAccount
+    name: github-product-service
+    namespace: retailops
+roleRef:
+  kind: Role
+  name: deploy-product-service
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-order-service
+  namespace: retailops
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deploy-order-service
+  namespace: retailops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["order-service"]
+    verbs: ["get", "patch", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deploy-order-service
+  namespace: retailops
+subjects:
+  - kind: ServiceAccount
+    name: github-order-service
+    namespace: retailops
+roleRef:
+  kind: Role
+  name: deploy-order-service
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-makeline-service
+  namespace: retailops
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deploy-makeline-service
+  namespace: retailops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["makeline-service"]
+    verbs: ["get", "patch", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deploy-makeline-service
+  namespace: retailops
+subjects:
+  - kind: ServiceAccount
+    name: github-makeline-service
+    namespace: retailops
+roleRef:
+  kind: Role
+  name: deploy-makeline-service
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-store-front
+  namespace: retailops
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deploy-store-front
+  namespace: retailops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["store-front"]
+    verbs: ["get", "patch", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deploy-store-front
+  namespace: retailops
+subjects:
+  - kind: ServiceAccount
+    name: github-store-front
+    namespace: retailops
+roleRef:
+  kind: Role
+  name: deploy-store-front
+  apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-store-admin
+  namespace: retailops
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deploy-store-admin
+  namespace: retailops
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["store-admin"]
+    verbs: ["get", "patch", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: deploy-store-admin
+  namespace: retailops
+subjects:
+  - kind: ServiceAccount
+    name: github-store-admin
+    namespace: retailops
+roleRef:
+  kind: Role
+  name: deploy-store-admin
+  apiGroup: rbac.authorization.k8s.io
