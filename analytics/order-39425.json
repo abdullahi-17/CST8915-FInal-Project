@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-13T04:14:55.100Z",
+  "before": {
+    "checkedAt": "2026-12-13T04:13:27.701Z",
+    "order": {
+      "orderId": "39425",
+      "items": [
+        {
+          "price": 649.99,
+          "productId": 4,
+          "quantity": 2
+        },
+        {
+          "price": 1399.99,
+          "productId": 1,
+          "quantity": 1
+        }
+      ],
+      "status": 0
+    },
+    "sales": []
+  },
+  "after": {
+    "order": {
+      "orderId": "39425",
+      "items": [
+        {
+          "price": 649.99,
+          "productId": 4,
+          "quantity": 2
+        },
+        {
+          "price": 1399.99,
+          "productId": 1,
+          "quantity": 1
+        }
+      ],
+      "status": 2,
+      "fulfilledAt": "2026-12-13T04:14:40Z",
+      "analyticsPending": false
+    },
+    "sales": [
+      {
+        "id": "39425-1-1",
+        "orderId": "39425",
+        "productId": 1,
+        "quantity": 1,
+        "unitPriceCents": 139999,
+        "revenueCents": 139999,
+        "fulfilledAt": "2026-12-13T04:14:40Z"
+      },
+      {
+        "id": "39425-4-0",
+        "orderId": "39425",
+        "productId": 4,
+        "quantity": 2,
+        "unitPriceCents": 64999,
+        "revenueCents": 129998,
+        "fulfilledAt": "2026-12-13T04:14:40Z"
+      }
+    ]
+  },
+  "grouped": [
+    {
+      "productId": 1,
+      "unitsSold": 1,
+      "revenueCents": 139999
+    },
+    {
+      "productId": 4,
+      "unitsSold": 2,
+      "revenueCents": 129998
+    }
+  ]
+}

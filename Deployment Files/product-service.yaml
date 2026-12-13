@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: product-service
-          image: abdullahi17/bestbuy-product-service:5ab6b542a9ca45044cd5d9c461ad6de78f908197
+          image: abdullahi17/bestbuy-product-service:cf08064984b6d459c3b77ff23e5b159d002e670a
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3002

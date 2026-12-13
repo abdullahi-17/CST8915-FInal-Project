@@ -19,7 +19,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: order-service
-          image: abdullahi17/bestbuy-order-service:266fff1f9d30ba193f579ba21135045edcbf76fb
+          image: abdullahi17/bestbuy-order-service:3f70f1e26fcf36c94a1a7c1c58e73dea6237b559
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000

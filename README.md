@@ -6,7 +6,7 @@ I built RetailOps so customers can order electronics through Store Front and emp
 
 I count a sale when an employee fulfills the order. Revenue is the total value of the items before tax, shipping or adjustments for returns.
 
-I tested the ordering process on Azure Kubernetes Service (AKS). After I placed an order and fulfilled it in Store Admin, I checked that its status changed to 2 in Cosmos DB. The [analytics guide](docs/analytics.md) explains how to compare a fulfilled order with the sales records that Stream Analytics writes to Cosmos DB.
+I tested the ordering process on Azure Kubernetes Service (AKS). After I placed an order and fulfilled it in Store Admin, I checked that its status changed to 2 in Cosmos DB. In the [live test for order #39425](docs/analytics.md#live-results-for-order-39425), the MacBook Air M4 earned the most revenue at $1,399.99 CAD. The PlayStation 5 sold more units, with two consoles bringing in $1,299.98 CAD. The two sales records matched the $2,699.97 CAD checkout total.
 
 ## Architecture
 
@@ -39,11 +39,11 @@ A push to main starts the GitHub Actions workflow for that service. It builds a 
 
 | Component | Source | Docker Hub | Successful GitHub Actions run |
 |---|---|---|---|
-| Store Front | [Vue](https://github.com/abdullahi-17/bestbuy-store-front) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-store-front/tags) | [da0e6015](https://github.com/abdullahi-17/bestbuy-store-front/actions/runs/49056640740) |
-| Store Admin | [Vue](https://github.com/abdullahi-17/bestbuy-store-admin) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-store-admin/tags) | [aa1a3e84](https://github.com/abdullahi-17/bestbuy-store-admin/actions/runs/49057244931) |
-| Product Service | [Rust](https://github.com/abdullahi-17/bestbuy-product-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-product-service/tags) | [5ab6b542](https://github.com/abdullahi-17/bestbuy-product-service/actions/runs/49057216170) |
-| Order Service | [Node.js](https://github.com/abdullahi-17/bestbuy-order-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-order-service/tags) | [266fff1f](https://github.com/abdullahi-17/bestbuy-order-service/actions/runs/49057225871) |
-| Makeline | [Go](https://github.com/abdullahi-17/bestbuy-makeline-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-makeline-service/tags) | [7bcabffe](https://github.com/abdullahi-17/bestbuy-makeline-service/actions/runs/49059084837) |
+| Store Front | [Vue](https://github.com/abdullahi-17/bestbuy-store-front) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-store-front/tags) | [c3138c84](https://github.com/abdullahi-17/bestbuy-store-front/actions/runs/49065074388) |
+| Store Admin | [Vue](https://github.com/abdullahi-17/bestbuy-store-admin) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-store-admin/tags) | [d2d105b8](https://github.com/abdullahi-17/bestbuy-store-admin/actions/runs/49065071420) |
+| Product Service | [Rust](https://github.com/abdullahi-17/bestbuy-product-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-product-service/tags) | [cf080649](https://github.com/abdullahi-17/bestbuy-product-service/actions/runs/49065064542) |
+| Order Service | [Node.js](https://github.com/abdullahi-17/bestbuy-order-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-order-service/tags) | [3f70f1e2](https://github.com/abdullahi-17/bestbuy-order-service/actions/runs/49065068817) |
+| Makeline | [Go](https://github.com/abdullahi-17/bestbuy-makeline-service) | [Image tags](https://hub.docker.com/r/abdullahi17/bestbuy-makeline-service/tags) | [cc2f4659](https://github.com/abdullahi-17/bestbuy-makeline-service/actions/runs/49065066600) |
 
 ### Test results from December 12, 2026
 
@@ -89,7 +89,7 @@ For the [CST8915 assignment](https://github.com/ramymohamed10/26F_Final_Project_
 
 I adapted the catalogue, storefront and employee dashboard for electronics. I wrote Terraform modules for the Azure resources, connected the services to Service Bus and Cosmos DB, and configured Kubernetes. I also set up a deployment pipeline for each service and built the worker that publishes sales events after fulfillment.
 
-I used [OpenAI ChatGPT](https://chatgpt.com/) and [Codex](https://openai.com/codex/) for planning, interface design, code generation, troubleshooting, tests and documentation. I ran the deployment commands and checked the application behaviour in Azure.
+I used [OpenAI ChatGPT](https://chatgpt.com/) and [Codex](https://openai.com/codex/) for planning, interface design, code generation, troubleshooting, tests and documentation. I ran the initial deployment commands and checked the application behaviour in Azure. Codex also published the final code changes, verified the AKS rollouts and used Playwright to place and fulfill test order #39425. It queried Cosmos DB to compare the saved order with the sales records.
 
 ## Monthly cost estimate
 

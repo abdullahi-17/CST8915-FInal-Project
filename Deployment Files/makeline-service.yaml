@@ -19,7 +19,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: makeline-service
-          image: abdullahi17/bestbuy-makeline-service:7bcabffee125d28a0c483a4233413b92057d2a7c
+          image: abdullahi17/bestbuy-makeline-service:cc2f46595e0bb17fb8565023d68dd186be850ed6
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3001
