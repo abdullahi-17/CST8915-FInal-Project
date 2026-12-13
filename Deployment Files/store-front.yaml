@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: store-front
-          image: abdullahi17/bestbuy-store-front:v1.0.0
+          image: abdullahi17/bestbuy-store-front:da0e601562b5743a98b6e2478461d78b8d38d561
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

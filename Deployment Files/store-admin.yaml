@@ -17,7 +17,7 @@ spec:
         - name: dockerhub-secret
       containers:
         - name: store-admin
-          image: abdullahi17/bestbuy-store-admin:v1.0.0
+          image: abdullahi17/bestbuy-store-admin:aa1a3e84e0426e022b0c1a5a346c50ba4f5cf269
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8081

@@ -63,3 +63,12 @@ output "workload_identity_client_ids" {
     name => identity.client_id
   }
 }
+
+resource "azurerm_role_assignment" "makeline_eventhub_sender" {
+  count = var.enable_aks ? 1 : 0
+
+  scope                = module.event_hubs.eventhub_id
+  role_definition_name = "Azure Event Hubs Data Sender"
+  principal_id         = azurerm_user_assigned_identity.workload["makeline"].principal_id
+  principal_type       = "ServicePrincipal"
+}
