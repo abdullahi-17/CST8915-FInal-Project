@@ -3,3 +3,5 @@ environment  = "dev"
 location     = "swedencentral"
 owner        = "Abdullahi Omer"
 node_count   = 1
+enable_aks  = true
+aks_vm_size = "Standard_B2as_v2"

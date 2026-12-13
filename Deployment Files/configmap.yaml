@@ -18,3 +18,7 @@ data:
   ORDER_DB_CONTAINER_NAME: "orders"
   ORDER_DB_PARTITION_KEY: "storeId"
   ORDER_DB_PARTITION_VALUE: "store001"
+
+  # Azure Event Hubs
+  EVENTHUB_NAMESPACE: "evh-retailops-ao17.servicebus.windows.net"
+  EVENTHUB_NAME: "order-events"
