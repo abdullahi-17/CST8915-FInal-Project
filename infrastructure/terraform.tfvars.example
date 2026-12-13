@@ -1,0 +1,5 @@
+project_name = "retailops"
+environment  = "dev"
+location     = "swedencentral"
+owner        = "Abdullahi Omer"
+node_count   = 1
