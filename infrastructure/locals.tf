@@ -1,5 +1,6 @@
 locals {
-  prefix = var.project_name
+  prefix          = var.project_name
+  resource_suffix = "ao17"
 
   resource_group_name = "rg-${local.prefix}"
   aks_name            = "aks-${local.prefix}"

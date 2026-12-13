@@ -7,7 +7,7 @@ resource "azurerm_resource_group" "main" {
 module "service_bus" {
   source = "./modules/service-bus"
 
-  namespace_name      = "${local.servicebus_name}-ao17"
+  namespace_name      = "${local.servicebus_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
   sku                 = "Basic"
@@ -19,7 +19,7 @@ module "service_bus" {
 module "cosmos_db" {
   source = "./modules/cosmos-db"
 
-  account_name        = "${local.cosmosdb_name}-ao17"
+  account_name        = "${local.cosmosdb_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
@@ -33,7 +33,7 @@ module "cosmos_db" {
 module "event_hubs" {
   source = "./modules/event-hubs"
 
-  namespace_name      = "${local.eventhub_name}-ao17"
+  namespace_name      = "${local.eventhub_name}-${local.resource_suffix}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 

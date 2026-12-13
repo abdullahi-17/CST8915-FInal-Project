@@ -1,6 +1,6 @@
-# Azure Cost Estimate
+# Azure cost estimate
 
-The estimated monthly cost of running RetailOps is **$287.73 CAD** based on 10,000 customer orders per month.
+I estimate that RetailOps would cost **$287.73 CAD** a month at 10,000 orders. I used that volume for pricing only.
 
 ## Assumptions
 
@@ -16,7 +16,7 @@ The estimated monthly cost of running RetailOps is **$287.73 CAD** based on 10,0
 - Estimated exchange rate of 1 USD = 1.43 CAD for Load Balancer pricing
 - Pay-as-you-go pricing before student credits and taxes
 
-## Monthly Cost Breakdown
+## Monthly cost breakdown
 
 | Azure Service | Configuration | Monthly Cost (CAD) |
 |---|---|---:|
@@ -31,11 +31,11 @@ The estimated monthly cost of running RetailOps is **$287.73 CAD** based on 10,0
 | Stream Analytics | Standard V2, 1/3 streaming unit | $136.29 |
 | **Total** | | **$287.73** |
 
-## Cost Per Order
+## Cost per order
 
 $287.73 / 10,000 orders = approximately **$0.029 CAD per order**.
 
-## Pricing Calculations
+## Pricing calculations
 
 | Resource | Calculation |
 |---|---|
@@ -48,23 +48,23 @@ $287.73 / 10,000 orders = approximately **$0.029 CAD per order**.
 | Event Hubs | (730 × $0.0215) + (0.02 × $0.0401) |
 | Stream Analytics | 730 × $0.5601 / 3 |
 
-## Design and Cost Considerations
+## How the design affects the cost
 
-Stream Analytics represents approximately 47% of the estimated monthly cost. I chose it because it allows sales data to be processed as employees fulfill orders.
+Stream Analytics is the largest expense at $136.29 CAD a month, about 47% of the total. I chose it so the store can process sales as employees fulfill orders.
 
-For a smaller store processing 10,000 orders per month, scheduled database queries could reduce costs if the manager does not require real-time reporting.
+At 10,000 orders a month, scheduled database queries could cost less if the manager can wait between updates.
 
-I selected the free AKS control plane and a single worker node to reduce infrastructure costs. The main trade-off is availability. If the worker node becomes unavailable, all five application services are affected.
+I kept AKS costs down by using the free control plane and one worker node. If that node goes offline, all five services go down with it.
 
-Cosmos DB serverless was selected because the application has relatively low transaction volumes and does not require continuously provisioned database throughput.
+I chose Cosmos DB serverless because I expect relatively few transactions. The store pays for the request units it uses without reserving throughput around the clock.
 
-The estimate assumes continuous operation throughout the month. Actual costs depend on resource usage, traffic, storage and Azure pricing changes.
+I budgeted for continuous operation. The actual bill will vary with resource usage, traffic, storage and Azure rates.
 
-## Pricing Sources
+## Pricing sources
 
-Pricing reviewed December 12, 2026.
+I reviewed prices on December 12, 2026. I used the Azure Retail Prices API for most rates in Sweden Central, with CAD as the currency.
 
-Most rates were retrieved through the Azure Retail Prices API using the Sweden Central region and CAD currency. Load Balancer pricing was estimated separately using published USD rates.
+For the Load Balancer, I converted published USD rates to CAD at an estimated 1.43 CAD per USD.
 
 - [Azure Retail Prices API](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices)
 - [Azure Kubernetes Service](https://azure.microsoft.com/en-ca/pricing/details/kubernetes-service/)

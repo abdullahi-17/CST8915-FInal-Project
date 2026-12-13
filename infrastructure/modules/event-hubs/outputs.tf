@@ -1,8 +1,3 @@
-output "namespace_id" {
-  description = "Event Hubs namespace resource ID"
-  value       = azurerm_eventhub_namespace.main.id
-}
-
 output "namespace_name" {
   description = "Event Hubs namespace name"
   value       = azurerm_eventhub_namespace.main.name

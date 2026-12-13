@@ -2,8 +2,6 @@ SELECT
     eventId AS id,
     orderId,
     productId,
-    productName,
-    category,
     quantity,
     unitPriceCents,
     quantity * unitPriceCents AS revenueCents,
