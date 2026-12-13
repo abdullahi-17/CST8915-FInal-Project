@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retailops-config
+  namespace: retailops
+data:
+  APP_VERSION: "1.0.0"
+
+  # Azure Service Bus
+  USE_WORKLOAD_IDENTITY_AUTH: "true"
+  AZURE_SERVICEBUS_FULLYQUALIFIEDNAMESPACE: "sb-retailops-ao17.servicebus.windows.net"
+  ORDER_QUEUE_NAME: "orders"
+
+  # Azure Cosmos DB
+  ORDER_DB_API: "cosmosdbsql"
+  AZURE_COSMOS_RESOURCEENDPOINT: "https://cosmos-retailops-ao17.documents.azure.com:443/"
+  ORDER_DB_NAME: "orderdb"
+  ORDER_DB_CONTAINER_NAME: "orders"
+  ORDER_DB_PARTITION_KEY: "storeId"
+  ORDER_DB_PARTITION_VALUE: "store001"
