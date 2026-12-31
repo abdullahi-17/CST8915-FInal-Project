@@ -32,3 +32,9 @@ target/
 
 # Logs
 *.log
+
+# Terraform recovery files and local backend configuration
+*.tfbackend
+*.tfplan.*
+.terraform.tfstate.lock.info
+*.tfstate-*

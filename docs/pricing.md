@@ -78,3 +78,7 @@ For the Load Balancer, I converted published USD rates to CAD at an estimated 1.
 - [Azure Event Hubs](https://azure.microsoft.com/en-ca/pricing/details/event-hubs/)
 - [Azure Stream Analytics](https://azure.microsoft.com/en-ca/pricing/details/stream-analytics/)
 - [Stream Analytics Unit Conversion](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-streaming-unit-consumption)
+
+## Why Terraform shows three streaming units
+
+The [Terraform input](../infrastructure/main.tf) sets `streaming_units = 3` on the [Standard V2 job](../infrastructure/modules/analytics/main.tf). The [AzureRM resource reference](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/stream_analytics_job.html) points to the V2 conversion. [Microsoft’s streaming unit guide](https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-streaming-unit-consumption) maps the API value 3 to one-third of a V2 unit in the portal. The worksheet uses that fraction for 730 hours.

@@ -1,0 +1,16 @@
+{{- range $name, $app := .Values.apps }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  type: {{ if and (eq $.Values.profile "azure") (eq $name "store-front") }}LoadBalancer{{ else }}ClusterIP{{ end }}
+  selector:
+    app: {{ $name }}
+  ports:
+    - name: http
+      port: {{ $app.servicePort }}
+      targetPort: {{ $app.port }}
+{{- end }}

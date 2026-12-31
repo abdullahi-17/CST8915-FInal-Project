@@ -1,0 +1,23 @@
+{{- if not (has .Values.profile (list "local" "azure")) }}
+{{- fail "profile must be local or azure" }}
+{{- end }}
+{{- if and (eq .Values.profile "azure") (ne .Release.Namespace "retailops") }}
+{{- fail "Azure federated identities require the retailops namespace" }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: retailops-config
+  namespace: {{ .Release.Namespace }}
+data:
+{{- if eq .Values.profile "azure" }}
+{{- required "azureConfig is required" .Values.azureConfig | toYaml | nindent 2 }}
+{{- else }}
+  ORDER_QUEUE_NAME: "orders"
+  ORDER_QUEUE_HOSTNAME: "rabbitmq"
+  ORDER_QUEUE_PORT: "5672"
+  ORDER_QUEUE_URI: "amqp://rabbitmq"
+  ORDER_DB_URI: "mongodb://mongodb:27017"
+  ORDER_DB_NAME: "orderdb"
+  ORDER_DB_COLLECTION_NAME: "orders"
+{{- end }}

@@ -1,0 +1,65 @@
+rule_files: [alerts.yml]
+evaluation_interval: 15s
+tests:
+  - name: Sustained backlog fires and then clears
+    interval: 15s
+    input_series:
+      - series: 'rabbitmq_queue_messages_ready{job="rabbitmq",vhost="/",queue="orders",instance="broker"}'
+        values: '20 21+1x8 0'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: RetailOpsOrderBacklog
+        exp_alerts: []
+      - eval_time: 2m15s
+        alertname: RetailOpsOrderBacklog
+        exp_alerts:
+          - exp_labels: {job: rabbitmq, vhost: '/', queue: orders, instance: broker, severity: warning}
+            exp_annotations:
+              summary: More than 20 orders have been waiting for two minutes
+              description: Check Makeline reconnects, failed writes and acknowledgements before restarting a consumer.
+      - eval_time: 2m30s
+        alertname: RetailOpsOrderBacklog
+        exp_alerts: []
+  - name: Ignore spikes and quarantine messages
+    interval: 15s
+    input_series:
+      - series: 'rabbitmq_queue_messages_ready{job="rabbitmq",vhost="/",queue="orders"}'
+        values: '30x4 0x5'
+      - series: 'rabbitmq_queue_messages_ready{job="rabbitmq",vhost="/",queue="orders.dead"}'
+        values: '100x10'
+    alert_rule_test:
+      - eval_time: 2m15s
+        alertname: RetailOpsOrderBacklog
+        exp_alerts: []
+  - name: Missing metrics are distinct from an empty queue
+    interval: 15s
+    input_series:
+      - series: 'up{job="rabbitmq"}'
+        values: '1x10'
+      - series: 'up{job="order-service"}'
+        values: '0x10'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: RetailOpsQueueMetricMissing
+        exp_alerts:
+          - exp_labels: {job: rabbitmq, vhost: '/', queue: orders, severity: warning}
+            exp_annotations:
+              summary: RabbitMQ is reachable but the orders queue metric is missing
+      - eval_time: 1m
+        alertname: RetailOpsScrapeDown
+        exp_alerts:
+          - exp_labels: {job: order-service, severity: warning}
+            exp_annotations:
+              summary: Cannot scrape order-service
+  - name: Repeated failures trigger a warning
+    interval: 15s
+    input_series:
+      - series: 'retailops_deliveries_total{outcome="store_failed"}'
+        values: '0 1 2 3 4'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: RetailOpsDeliveryFailures
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: Repeated order delivery failures in the last five minutes

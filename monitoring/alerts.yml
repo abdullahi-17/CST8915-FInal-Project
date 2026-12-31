@@ -1,0 +1,32 @@
+groups:
+  - name: retailops
+    interval: 15s
+    rules:
+      - alert: RetailOpsOrderBacklog
+        expr: rabbitmq_queue_messages_ready{job="rabbitmq",vhost="/",queue="orders"} > 20
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: More than 20 orders have been waiting for two minutes
+          description: Check Makeline reconnects, failed writes and acknowledgements before restarting a consumer.
+      - alert: RetailOpsScrapeDown
+        expr: up{job=~"order-service|makeline-service|rabbitmq"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Cannot scrape {{ $labels.job }}'
+      - alert: RetailOpsQueueMetricMissing
+        expr: absent(rabbitmq_queue_messages_ready{job="rabbitmq",vhost="/",queue="orders"}) and on() (up{job="rabbitmq"} == 1)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: RabbitMQ is reachable but the orders queue metric is missing
+      - alert: RetailOpsDeliveryFailures
+        expr: sum(increase(retailops_deliveries_total{outcome=~"store_failed|ack_failed|quarantine_failed"}[5m])) >= 3
+        labels:
+          severity: warning
+        annotations:
+          summary: Repeated order delivery failures in the last five minutes

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: retailops
+description: RetailOps storefront, administration and order processing
+type: application
+version: 0.1.0

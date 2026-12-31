@@ -55,15 +55,6 @@ resource "azurerm_cosmosdb_sql_role_assignment" "makeline" {
   scope = "${module.cosmos_db.account_id}/dbs/${module.cosmos_db.database_name}/colls/${module.cosmos_db.container_name}"
 }
 
-output "workload_identity_client_ids" {
-  description = "Managed identity client IDs for Kubernetes"
-
-  value = {
-    for name, identity in azurerm_user_assigned_identity.workload :
-    name => identity.client_id
-  }
-}
-
 resource "azurerm_role_assignment" "makeline_eventhub_sender" {
   count = var.enable_aks ? 1 : 0
 

@@ -1,0 +1,60 @@
+---
+profile: local
+pullSecret: dockerhub-secret
+catalogueClaim: retailops-catalogue
+apps:
+  order-service:
+    image: abdullahi17/bestbuy-order-service:3f70f1e26fcf36c94a1a7c1c58e73dea6237b559
+    port: 3000
+    servicePort: 3000
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+  makeline-service:
+    image: abdullahi17/bestbuy-makeline-service:cc2f46595e0bb17fb8565023d68dd186be850ed6
+    port: 3001
+    servicePort: 3001
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+  product-service:
+    image: abdullahi17/bestbuy-product-service:cf08064984b6d459c3b77ff23e5b159d002e670a
+    port: 3002
+    servicePort: 3002
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 300m
+        memory: 256Mi
+  store-front:
+    image: abdullahi17/bestbuy-store-front:c3138c840bdd06568849b5b7fe475ffb24d6d12e
+    port: 8080
+    servicePort: 80
+    resources:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi
+  store-admin:
+    image: abdullahi17/bestbuy-store-admin:d2d105b88f3a02771abb351cdf6cbb3ecb646b86
+    port: 8081
+    servicePort: 80
+    resources:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 150m
+        memory: 128Mi

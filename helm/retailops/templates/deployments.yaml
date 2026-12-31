@@ -1,0 +1,143 @@
+{{- $azure := eq .Values.profile "azure" }}
+{{- $checksum := include (print .Template.BasePath "/config.yaml") . | sha256sum }}
+{{- range $name, $app := .Values.apps }}
+{{- $worker := has $name (list "order-service" "makeline-service") }}
+{{- $product := eq $name "product-service" }}
+{{- $web := has $name (list "store-front" "store-admin") }}
+{{- if not (regexMatch "^[^ ]+:[a-f0-9]{40}$" $app.image) }}
+{{- fail (printf "%s needs a 40-character commit tag" $name) }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 180
+  minReadySeconds: 5
+  strategy:
+    {{- if $product }}
+    type: Recreate
+    {{- else }}
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+    {{- end }}
+  selector:
+    matchLabels:
+      app: {{ $name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $name }}
+        {{- if and $worker $azure }}
+        azure.workload.identity/use: "true"
+        {{- end }}
+      {{- if $worker }}
+      annotations:
+        checksum/config: {{ $checksum | quote }}
+        {{- if $azure }}
+        checksum/identity: {{ get $.Values.clientIds $name | sha256sum | quote }}
+        {{- end }}
+      {{- end }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- if and $worker $azure }}
+      serviceAccountName: {{ $name }}
+      {{- end }}
+      {{- with $.Values.pullSecret }}
+      imagePullSecrets:
+        - name: {{ . | quote }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: {{ $name }}
+          image: {{ $app.image | quote }}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: {{ $app.port }}
+          {{- if $worker }}
+          envFrom:
+            - configMapRef:
+                name: retailops-config
+          {{- end }}
+          {{- if or $product (eq $name "order-service") (and $worker (not $azure)) }}
+          env:
+            {{- if and $worker (not $azure) }}
+            {{- range $key := list "ORDER_QUEUE_USERNAME" "ORDER_QUEUE_PASSWORD" }}
+            - name: {{ $key }}
+              valueFrom:
+                secretKeyRef:
+                  name: retailops-rabbitmq
+                  key: {{ $key }}
+            {{- end }}
+            {{- end }}
+            {{- if eq $name "order-service" }}
+            - name: FASTIFY_ADDRESS
+              value: "0.0.0.0"
+            - name: PRODUCT_SERVICE_URL
+              value: "http://product-service:3002/"
+            - name: NPM_CONFIG_CACHE
+              value: /tmp/npm
+            {{- else if $product }}
+            - name: CATALOGUE_PATH
+              value: /data/catalogue.json
+            {{- end }}
+          {{- end }}
+          resources:
+            {{- toYaml $app.resources | nindent 12 }}
+          {{- range $probe, $period := dict "startupProbe" 3 "readinessProbe" 5 "livenessProbe" 15 }}
+          {{ $probe }}:
+            httpGet:
+              path: /health
+              port: http
+            timeoutSeconds: 2
+            periodSeconds: {{ $period }}
+            failureThreshold: {{ if eq $probe "startupProbe" }}20{{ else }}3{{ end }}
+          {{- end }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+            {{- if $web }}
+            - name: cache
+              mountPath: /var/cache/nginx
+            - name: pid
+              mountPath: /var/run
+            {{- else if $product }}
+            - name: catalogue
+              mountPath: /data
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        {{- if $web }}
+        - name: cache
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: pid
+          emptyDir:
+            sizeLimit: 1Mi
+        {{- else if $product }}
+        - name: catalogue
+          persistentVolumeClaim:
+            claimName: {{ required "Set catalogueClaim to an existing PVC" $.Values.catalogueClaim | quote }}
+        {{- end }}
+{{- end }}

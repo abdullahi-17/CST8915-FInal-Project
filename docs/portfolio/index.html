@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetailOps | Abdullahi Omer</title>
+<style>
+@page { size:1280px 720px; margin:0 }
+*{box-sizing:border-box}
+body{margin:0;background:#ced7e8;color:#0b2141;font:2cqw/1.36 Arial,sans-serif;container-type:inline-size;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;background:#f6f8fc;padding:4cqw 5cqw;width:100%;height:56.25cqw;break-after:page;overflow:hidden; font-size:2cqw}
+section:last-of-type{break-after:auto}
+section.dark{background:#071e46;color:#fff}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:1.17cqw;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header{color:#104dc9}
+.dark header,.dark em{color:#ffdb53}
+header:before{content:"";background:currentColor;width:1.7cqw;height:1.1cqw;clip-path:polygon(0 0,74% 0,100% 50%,74% 100%,0 100%);margin-right:.8cqw}
+header span{margin-left:auto}
+footer{position:absolute;bottom:2.5cqw;left:5cqw;right:5cqw;border-top:1px solid #8595b980;padding-top:1.2cqw;color:#50637e;font-size:1.03cqw}
+.dark footer{color:#afc6e8}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.045em;line-height:1.05}
+h1{font-size:8cqw;margin:4cqw 0 1.5cqw}
+h2{font-size:4.1cqw;margin:3cqw 0}
+h3{font-size:2.1cqw;line-height:1.2;margin-bottom:1cqw}
+p{font-size:1.72cqw;line-height:1.45;color:#374d6b}
+.dark p{color:#ccdcf8}
+em{color:#124fcc;font-style:normal}
+small{display:block;font-size:1.3cqw;line-height:1.4}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4cqw}
+.screen{width:100%;border-radius:.7cqw;box-shadow:0 1cqw 3cqw #071e4620}
+.hero{grid-template-columns:1fr 46%;margin-top:9cqw}
+.hero h1{margin:0 0 2cqw}
+.hero p{font-size:2.55cqw;line-height:1.2;color:white;max-width:41cqw}
+.hero small{color:#a7c1e8;margin-top:3cqw;max-width:37cqw}
+.hero img{box-shadow:0 0 0 .5cqw #ffffff25}
+.flow{display:grid;grid-template-columns:repeat(7,auto);align-items:center;gap:.7cqw;margin:1.5cqw 0 2.8cqw}
+.flow div{background:#fff;border:1px solid #c9d4e8;padding:1.7cqw 1.1cqw;border-radius:.55cqw;text-align:center;font-size:1.66cqw;font-weight:bold}
+.flow small{font-size:1.16cqw;margin-top:.55cqw;font-weight:400}
+.flow .blue{background:#104dcc;color:#fff;border-color:#104dcc}
+.flow b{color:#1956c5;text-align:center}
+.stat{font-weight:700;letter-spacing:-.045em;font-size:5.6cqw;line-height:1.1;margin-bottom:1.1cqw}
+.rows{display:grid;gap:1.6cqw}
+.row{display:flex;justify-content:space-between;font-size:1.6cqw;line-height:1.4;border-bottom:1px solid #819bc762;padding-bottom:1cqw}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.7cqw;margin:3cqw 0}
+.card{border-top:.35cqw solid #174fca;padding:2cqw 1.6cqw;background:white}
+.card b{display:block;font-size:3.6cqw;letter-spacing:-.04em;margin-bottom:1cqw}
+.card p{font-size:1.6cqw}
+.band{display:flex;height:4.8cqw;border-radius:.45cqw;overflow:hidden;font-weight:bold;margin:1.4cqw 0}
+.band span{display:grid;place-items:center;color:white;font-size:1.45cqw}
+.note{font-size:1.3cqw;margin-top:.8cqw}
+.screen{display:block}
+section:nth-child(2) h2,section:nth-child(3) h2{margin:2.3cqw 0}
+.dark h2{margin:5cqw 0}
+.dark .rows{gap:2cqw}
+@media screen{section{margin-bottom:1.2cqw}html{scroll-snap-type:y proximity}section{scroll-snap-align:start}}
+</style>
+</head>
+<body>
+<section class="dark">
+<header>Azure cloud engineering <span>Sweden Central · December 2026</span></header>
+<div class="split hero">
+<div><h1>RetailOps</h1>
+<p>How five services turn a checkout into a <em>verified sale</em></p>
+<small>Terraform · AKS · GitHub Actions<br>Azure deployment verified and retired.<br>Follow-up tests ran locally.</small></div>
+<img class="screen" src="../../screenshots/checkout-39425.png" alt="Recorded checkout with two consoles and a laptop">
+</div>
+<footer>Abdullahi Omer · Cloud Development <span>01 / 07</span></footer>
+</section>
+
+<section>
+<header>RetailOps <span>Recorded Azure architecture</span></header>
+<h2>Checkout and fulfillment happen separately</h2>
+<h3>Order intake</h3>
+<div class="flow">
+<div>Store Front<small>Vue · product selection</small></div><b>→</b>
+<div>Order Service<small>Node.js · checkout</small></div><b>→</b>
+<div class="blue">Service Bus<small>orders queue</small></div><b>→</b>
+<div>Makeline<small>Go · save to Cosmos DB</small></div>
+</div>
+<h3>After an employee fulfills an order in Store Admin</h3>
+<div class="flow">
+<div>Makeline<small>One event per line</small></div><b>→</b>
+<div class="blue">Event Hubs<small>order-events</small></div><b>→</b>
+<div class="blue">Stream Analytics<small>Revenue in cents</small></div><b>→</b>
+<div>Cosmos DB<small>Sales by product</small></div>
+</div>
+<p>Both Vue apps read the Rust catalogue. In the Azure release, refreshing Store Admin triggered queue collection. The updated worker runs independently.</p>
+<footer>Terraform · AKS · retailops namespace <span>02 / 07</span></footer>
+</section>
+
+<section>
+<header>RetailOps <span>Recorded Azure order · #39425</span></header>
+<h2>Three units sold. Two sales records.</h2>
+<div class="split" style="grid-template-columns:43% 1fr">
+<div class="rows">
+<div><div class="stat"><em>$2,699.97</em></div><p>CAD before tax. The checkout subtotal matched the fulfilled items.</p></div>
+<div class="row"><span>1 × MacBook Air M4</span><b>$1,399.99</b></div>
+<div class="row"><span>2 × PlayStation 5</span><b>$1,299.98</b></div>
+<div class="row"><b>Difference</b><b>$0.00</b></div>
+</div>
+<div><img class="screen" src="../../screenshots/report-39425.png" alt="Local Store Admin snapshot of order 39425">
+<p class="note">Local report from the saved Azure sales records.</p></div>
+</div>
+<footer>Product revenue excludes tax and shipping <span>03 / 07</span></footer>
+</section>
+
+<section class="dark">
+<header>RetailOps <span>Delivery and access</span></header>
+<h2>Each release has a limited scope</h2>
+<div class="split">
+<div class="rows">
+<h3><em>Recorded AKS release</em></h3>
+<p>GitHub Actions built a commit-tagged image, updated the matching Deployment and waited for rollout.</p>
+<div class="row"><span>Store Front patches itself</span><b>Allowed</b></div>
+<div class="row"><span>Store Front patches Order Service</span><b>Denied</b></div>
+</div>
+<div class="rows">
+<h3><em>Updated local workflows</em></h3>
+<p>Pull requests run verification. Publication requires a manual request on main, confirmation and an enabled deployment variable.</p>
+<p>Trivy scans the rebuilt image before registry login. Two shared frontend advisories still block release.</p>
+</div>
+</div>
+<footer>Five service repositories · one platform repository <span>04 / 07</span></footer>
+</section>
+
+<section>
+<header>RetailOps <span>Local recovery drill</span></header>
+<h2>What if checkout loses the acknowledgement?</h2>
+<div class="cards">
+<div class="card"><b><em>HTTP 503</em></b><h3>Delivery uncertain</h3><p>The AMQP test receiver read the order and closed the connection before confirming it.</p></div>
+<div class="card"><b><em>HTTP 201</em></b><h3>Retry accepted</h3><p>Checkout reused its order key. The receiver saw two messages with the same body.</p></div>
+<div class="card"><b><em>1 write</em></b><h3>Replay checked</h3><p>Makeline processed both copies against an in-memory repository. The completed order stayed complete.</p></div>
+</div>
+<p>With ten clients, the median round p95 was 39.9 ms in the baseline and 40.5 ms in the repeat. The earlier pilot reached 121.7 ms.</p>
+<footer>Loopback · fixture catalogue · 600 measured checkouts per run <span>05 / 07</span></footer>
+</section>
+
+<section>
+<header>RetailOps <span>December 2026 cost model</span></header>
+<h2>Streaming accounts for 47% of the estimate</h2>
+<div class="stat">$287.73 <em>CAD / month</em></div>
+<p>10,000 orders · 730 hours · one AKS worker · before taxes and student credits</p>
+<div class="band"><span style="width:47.37%;background:#124fcc">Stream Analytics · $136.29</span><span style="width:28.26%;background:#08716b">Worker · $81.32</span><span style="flex:1;background:#243956">Other · $70.12</span></div>
+<div class="split" style="margin-top:3cqw">
+<div><h3>Reporting freshness</h3><p>If a daily report meets the store’s needs, compare a scheduled query with continuous streaming.</p></div>
+<div><h3>Availability</h3><p>One node kept the deployment small. A node failure could interrupt every service at once.</p></div>
+</div>
+<footer>Planning estimate · Sweden Central · approximately $0.029 per order <span>06 / 07</span></footer>
+</section>
+
+<section class="dark">
+<header>RetailOps <span>Release review</span></header>
+<h2>Ready to demonstrate. <em>Release on hold.</em></h2>
+<div class="split" style="align-items:start">
+<div class="rows">
+<h3>Evidence to inspect</h3>
+<p>Five AKS rollouts, one reconciled Azure order and a local retry drill.</p>
+<p>The local dashboard also shows seven synthetic fulfilled orders. Removing one repeated delivery leaves $8,889.84 CAD.</p>
+</div>
+<div class="rows">
+<h3>Before a public release</h3>
+<p>Resolve the frontend findings, enforce staff authorization and protect public traffic with TLS.</p>
+<p>Exercise broker redelivery, database concurrency and Helm rollback in a disposable environment.</p>
+</div>
+</div>
+<footer>Abdullahi Omer · RetailOps <span>07 / 07</span></footer>
+</section>
+</body>
+</html>

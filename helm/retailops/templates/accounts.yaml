@@ -1,0 +1,13 @@
+{{- if eq .Values.profile "azure" }}
+{{- range $name := list "order-service" "makeline-service" }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Release.Namespace }}
+  annotations:
+    azure.workload.identity/client-id: {{ required "Missing workload client ID" (get ($.Values.clientIds | default dict) $name) | quote }}
+automountServiceAccountToken: false
+{{- end }}
+{{- end }}

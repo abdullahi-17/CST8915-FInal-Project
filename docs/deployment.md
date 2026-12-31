@@ -1,12 +1,14 @@
 # Deploying RetailOps
 
-Start in the root of the submission repository. Install Azure CLI, Terraform 1.9 or later, kubectl, Python 3 and GitHub CLI. Check that your Azure subscription has enough quota and that you can create resources, role assignments and managed identities.
+> Historical deployment procedure. The original resources were retired. For this project, use [local checks](runbooks/local-checks.md). Do not reuse saved Terraform plans or deployment credentials.
+
+The original setup started in the platform repository. Install Azure CLI, Terraform 1.9 or later, kubectl, Python 3 and GitHub CLI. Check that your Azure subscription has enough quota and that you can create resources, role assignments and managed identities.
 
 Use only test data. Azure may charge you for the resources you create.
 
 ## 1. Infrastructure
 
-For a new deployment, replace ao17 in the resource_suffix setting in infrastructure/locals.tf with a unique suffix for the three services. Check whether your subscription supports the selected VM size and region. If you are updating the original deployment, keep its existing Terraform state and variables.
+For a new deployment, replace ao17 in the resource_suffix setting in infrastructure/terraform.tfvars with a unique suffix for the three services. Check whether your subscription supports the selected VM size and region. If you are updating the original deployment, keep its existing Terraform state and variables.
 
 The default for enable_aks is false. The example file sets it to true. The copy command skips an existing terraform.tfvars, so check that file before you plan the deployment.
 
@@ -55,7 +57,7 @@ Each service repository has a workflow at .github/workflows/deploy.yaml. In each
 
 For this deployment, authenticate GitHub CLI and run python3 scripts/refresh-deploy-credentials.py from the repository root. The script reads only the API address and certificate authority from the current cluster configuration. It requests a temporary token for each deployment account and replaces KUBE_CONFIG in the matching repository with that account's base64-encoded kubeconfig. Check for expired tokens before the demo and renew them if needed.
 
-Merge a change into the service's main branch or start the workflow manually from main. The job builds the image for linux/amd64, pushes it with the commit tag, updates the matching Deployment and waits for the rollout. A successful rollout confirms that the pods are ready. Check sales delivery separately. If you switch accounts, update the Docker namespace and GitHub owner in the helpers and manifests.
+The original workflow deployed on a merge to main or a manual run from main. It built an image for linux/amd64, pushed the commit tag, updated the matching Deployment and waited for rollout. The [replacement workflows](runbooks/service-ci.md) keep deployment manual. A successful rollout confirms pod readiness. Sales delivery needs its own check.
 
 ## 4. Analytics and cleanup
 
